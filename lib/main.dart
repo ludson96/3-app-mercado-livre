@@ -1,7 +1,10 @@
 import 'package:app_mercado_livre/pages/home.page.dart';
+import 'package:app_mercado_livre/store/items.store.dart';
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 
 void main() {
+  GetIt.I.registerSingleton<ItemsStore>(ItemsStore());
   runApp(const MyApp());
 }
 

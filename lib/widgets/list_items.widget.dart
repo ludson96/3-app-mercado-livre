@@ -1,14 +1,20 @@
+import 'package:app_mercado_livre/models/items.model.dart';
+import 'package:app_mercado_livre/store/items.store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:get_it/get_it.dart';
 
 class ListItemsWidget extends StatelessWidget {
   const ListItemsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final store = GetIt.I.get<ItemsStore>();
     return ListView.builder(
-      itemCount: 15,
+      itemCount: store.items.length,
       itemBuilder: (context, index) {
+        final Item item = store.items[index];
+
         return Card(
           color: Colors.white,
           child: IntrinsicHeight(
@@ -37,9 +43,9 @@ class ListItemsWidget extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Apple Iphone 11 Pro (128gb) - Preto"),
+                        Text(item.name),
                         Text(
-                          "R\$ 599.99",
+                          "R\$ ${item.price.toStringAsFixed(2)}",
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
@@ -50,7 +56,8 @@ class ListItemsWidget extends StatelessWidget {
                             text: "em",
                             children: [
                               TextSpan(
-                                text: " 10x R\$ 60.00 sem juros",
+                                text:
+                                    " 10x R\$ ${item.installment.toStringAsFixed(2)} sem juros",
                                 style: TextStyle(color: Colors.green),
                               ),
                             ],
