@@ -1,3 +1,4 @@
+import 'package:app_mercado_livre/widgets/list_items.widget.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
@@ -72,6 +73,7 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             ),
+            Expanded(child: ListItemsWidget()),
           ],
         ),
       ),

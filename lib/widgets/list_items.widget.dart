@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+
+class ListItemsWidget extends StatelessWidget {
+  const ListItemsWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: 15,
+      itemBuilder: (context, index) {
+        return Card(
+          color: Colors.white,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  margin: EdgeInsets.all(10),
+                  color: Colors.grey[300],
+                  width: 150,
+                  height: 170,
+                  alignment: Alignment.center,
+                  child: Image.asset(
+                    "assets/images/iphone.png",
+                    height: 150,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      top: 10,
+                      bottom: 10,
+                      right: 10,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("Apple Iphone 11 Pro (128gb) - Preto"),
+                        Text(
+                          "R\$ 599.99",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        Text.rich(
+                          TextSpan(
+                            text: "em",
+                            children: [
+                              TextSpan(
+                                text: " 10x R\$ 60.00 sem juros",
+                                style: TextStyle(color: Colors.green),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          "Frete grátis",
+                          style: TextStyle(
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        Text(
+                          "Disponível em 6 cores",
+                          style: TextStyle(color: Colors.grey, fontSize: 12),
+                        ),
+                        const SizedBox(height: 5),
+                        Row(
+                          children: [
+                            RatingBarIndicator(
+                              rating: index < 2 ? 5 : 0,
+                              itemBuilder: (context, index) =>
+                                  const Icon(Icons.star, color: Colors.blue),
+                              itemCount: 5,
+                              itemSize: 15.0,
+                              direction: Axis.horizontal,
+                            ),
+                          ],
+                        ),
+                        const Spacer(),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: InkWell(
+                            onTap: () {
+                              print("Objeto addd carrinho");
+                            },
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(color: Colors.blue),
+                                ),
+                              ),
+                              child: const Text(
+                                "Add carrinho",
+                                style: TextStyle(
+                                  color: Colors.blue,
+                                  height: 1.0,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
