@@ -1,8 +1,27 @@
+import 'package:app_mercado_livre/widgets/filter_items.widget.dart';
 import 'package:app_mercado_livre/widgets/list_items.widget.dart';
 import 'package:flutter/material.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    // Simula um delay de 2 segundos como se fosse uma chamada de API
+    Future.delayed(const Duration(seconds: 2), () {
+      setState(() {
+        _isLoading = false;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,36 +63,12 @@ class HomePage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withValues(alpha: 0.3),
-                    spreadRadius: 1,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  Text("15 resultados", style: TextStyle(color: Colors.black)),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text("Filtrar (2)", style: TextStyle(color: Colors.blue)),
-                      Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        color: Colors.blue,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            Expanded(child: ListItemsWidget()),
+            FilterItems(resultItems: _isLoading ? "0" : "15"),
+            _isLoading
+                ? Expanded(
+                    child: const Center(child: CircularProgressIndicator()),
+                  )
+                : Expanded(child: ListItemsWidget()),
           ],
         ),
       ),
