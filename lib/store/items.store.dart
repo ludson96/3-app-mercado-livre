@@ -10,7 +10,7 @@ class ItemsStore = ItemsStoreBase with _$ItemsStore;
 // The store-class
 abstract class ItemsStoreBase with Store {
   @observable
-  List items = [
+  ObservableList<Item> items = ObservableList.of([
     Item(1, "Apple Iphone 11 Pro (128gb) - Preto", 599.99, 60.00),
     Item(2, "Apple Iphone 11 Pro (128gb) - Preto", 1199.98, 120.00),
     Item(3, "Apple Iphone 11 Pro (128gb) - Preto", 1799.97, 180.00),
@@ -26,5 +26,20 @@ abstract class ItemsStoreBase with Store {
     Item(13, "Apple Iphone 11 Pro (128gb) - Preto", 7799.87, 780.00),
     Item(14, "Apple Iphone 11 Pro (128gb) - Preto", 8399.86, 840.00),
     Item(15, "Apple Iphone 11 Pro (128gb) - Preto", 8999.85, 900.00),
-  ];
+  ]);
+
+  @observable
+  ObservableList<Item> cartItems = ObservableList<Item>();
+
+  @action
+  bool addItemsInCart(Item newItem) {
+    bool isInCart = false;
+
+    if (!cartItems.any((item) => item.id == newItem.id)) {
+      isInCart = true;
+      cartItems.add(newItem);
+    }
+
+    return isInCart;
+  }
 }

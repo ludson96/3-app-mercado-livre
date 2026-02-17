@@ -1,6 +1,8 @@
+import 'package:app_mercado_livre/store/items.store.dart';
 import 'package:app_mercado_livre/widgets/filter_items.widget.dart';
 import 'package:app_mercado_livre/widgets/list_items.widget.dart';
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -25,6 +27,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final store = GetIt.I.get<ItemsStore>();
+
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 80,
@@ -38,8 +42,8 @@ class _HomePageState extends State<HomePage> {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 15),
-            child: const Badge(
-              label: Text('0'),
+            child: Badge(
+              label: Text("${store.cartItems.length}"),
               child: Icon(Icons.shopping_cart_outlined, color: Colors.black),
             ),
           ),

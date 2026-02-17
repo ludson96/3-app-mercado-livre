@@ -4,5 +4,5 @@ class Item {
   double price;
   double installment;
 
-  Item(this.id, this.name, this.price, this.installment) {}
+  Item(this.id, this.name, this.price, this.installment);
 }

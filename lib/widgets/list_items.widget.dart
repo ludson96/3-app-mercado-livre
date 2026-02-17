@@ -7,9 +7,67 @@ import 'package:get_it/get_it.dart';
 class ListItemsWidget extends StatelessWidget {
   const ListItemsWidget({super.key});
 
+  void verifyItemsSnack(BuildContext context, bool alreadItem) {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    if (alreadItem) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(days: 365),
+          padding: EdgeInsets.only(left: 20, bottom: 20),
+          content: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Produto adicionado!',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              TextButton(
+                onPressed: () =>
+                    ScaffoldMessenger.of(context).hideCurrentSnackBar(),
+                child: Icon(Icons.close, color: Colors.black, size: 25),
+              ),
+            ],
+          ),
+          backgroundColor: Colors.yellow,
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(days: 365),
+          padding: EdgeInsets.only(left: 20, bottom: 20),
+          content: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Produto não adicionado!',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              TextButton(
+                onPressed: () =>
+                    ScaffoldMessenger.of(context).hideCurrentSnackBar(),
+                child: Icon(Icons.close, color: Colors.black, size: 25),
+              ),
+            ],
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final store = GetIt.I.get<ItemsStore>();
+    
     return ListView.builder(
       itemCount: store.items.length,
       itemBuilder: (context, index) {
@@ -93,7 +151,8 @@ class ListItemsWidget extends StatelessWidget {
                           alignment: Alignment.centerRight,
                           child: InkWell(
                             onTap: () {
-                              print("Objeto addd carrinho");
+                              final alreadItem = store.addItemsInCart(item);
+                              verifyItemsSnack(context, alreadItem);
                             },
                             child: Container(
                               decoration: const BoxDecoration(

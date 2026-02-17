@@ -12,22 +12,58 @@ mixin _$ItemsStore on ItemsStoreBase, Store {
   late final _$itemsAtom = Atom(name: 'ItemsStoreBase.items', context: context);
 
   @override
-  List<dynamic> get items {
+  ObservableList<Item> get items {
     _$itemsAtom.reportRead();
     return super.items;
   }
 
   @override
-  set items(List<dynamic> value) {
+  set items(ObservableList<Item> value) {
     _$itemsAtom.reportWrite(value, super.items, () {
       super.items = value;
     });
   }
 
+  late final _$cartItemsAtom = Atom(
+    name: 'ItemsStoreBase.cartItems',
+    context: context,
+  );
+
+  @override
+  ObservableList<Item> get cartItems {
+    _$cartItemsAtom.reportRead();
+    return super.cartItems;
+  }
+
+  @override
+  set cartItems(ObservableList<Item> value) {
+    _$cartItemsAtom.reportWrite(value, super.cartItems, () {
+      super.cartItems = value;
+    });
+  }
+
+  late final _$ItemsStoreBaseActionController = ActionController(
+    name: 'ItemsStoreBase',
+    context: context,
+  );
+
+  @override
+  bool addItemsInCart(Item newItem) {
+    final _$actionInfo = _$ItemsStoreBaseActionController.startAction(
+      name: 'ItemsStoreBase.addItemsInCart',
+    );
+    try {
+      return super.addItemsInCart(newItem);
+    } finally {
+      _$ItemsStoreBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''
-items: ${items}
+items: ${items},
+cartItems: ${cartItems}
     ''';
   }
 }
