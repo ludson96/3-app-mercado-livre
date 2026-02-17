@@ -67,7 +67,7 @@ class ListItemsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = GetIt.I.get<ItemsStore>();
-    
+
     return ListView.builder(
       itemCount: store.items.length,
       itemBuilder: (context, index) {
@@ -134,17 +134,16 @@ class ListItemsWidget extends StatelessWidget {
                           style: TextStyle(color: Colors.grey, fontSize: 12),
                         ),
                         const SizedBox(height: 5),
-                        Row(
-                          children: [
-                            RatingBarIndicator(
-                              rating: index < 2 ? 5 : 0,
-                              itemBuilder: (context, index) =>
-                                  const Icon(Icons.star, color: Colors.blue),
-                              itemCount: 5,
-                              itemSize: 15.0,
-                              direction: Axis.horizontal,
-                            ),
-                          ],
+                        RatingBar.builder(
+                          initialRating: 0,
+                          minRating: 1,
+                          direction: Axis.horizontal,
+                          allowHalfRating: true,
+                          itemCount: 5,
+                          itemSize: 15.0,
+                          itemBuilder: (context, _) =>
+                              const Icon(Icons.star, color: Colors.blue),
+                          onRatingUpdate: (rating) {},
                         ),
                         const Spacer(),
                         Align(

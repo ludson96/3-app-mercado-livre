@@ -1,7 +1,9 @@
+import 'package:app_mercado_livre/pages/cart.page.dart';
 import 'package:app_mercado_livre/store/items.store.dart';
 import 'package:app_mercado_livre/widgets/filter_items.widget.dart';
 import 'package:app_mercado_livre/widgets/list_items.widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 
 class HomePage extends StatefulWidget {
@@ -42,9 +44,22 @@ class _HomePageState extends State<HomePage> {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 15),
-            child: Badge(
-              label: Text("${store.cartItems.length}"),
-              child: Icon(Icons.shopping_cart_outlined, color: Colors.black),
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CartPage()),
+                );
+              },
+              child: Observer(
+                builder: (_) => Badge(
+                  label: Text("${store.cartItems.length}"),
+                  child: Icon(
+                    Icons.shopping_cart_outlined,
+                    color: Colors.black,
+                  ),
+                ),
+              ),
             ),
           ),
         ],
