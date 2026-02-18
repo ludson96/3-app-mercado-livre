@@ -35,6 +35,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         toolbarHeight: 80,
         title: const SearchBar(
+          key: Key("inputSearch"),
           leading: Icon(Icons.search, color: Colors.grey),
           backgroundColor: WidgetStatePropertyAll(Colors.white),
           constraints: BoxConstraints(minHeight: 35),
@@ -73,7 +74,7 @@ class _HomePageState extends State<HomePage> {
                 SizedBox(width: 5),
                 Text("Informe seu cep", style: TextStyle(color: Colors.black)),
                 SizedBox(width: 5),
-                Icon(Icons.keyboard_arrow_right, size: 24),
+                Icon(Icons.arrow_forward_ios, size: 14),
               ],
             ),
           ),
@@ -85,7 +86,11 @@ class _HomePageState extends State<HomePage> {
             FilterItems(resultItems: _isLoading ? "0" : "15"),
             _isLoading
                 ? Expanded(
-                    child: const Center(child: CircularProgressIndicator()),
+                    child: const Center(
+                      child: CircularProgressIndicator(
+                        color: Color(0xFFFDD835),
+                      ),
+                    ),
                   )
                 : Expanded(child: ListItemsWidget()),
           ],

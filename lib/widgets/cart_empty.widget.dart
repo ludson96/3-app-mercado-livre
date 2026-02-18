@@ -5,8 +5,11 @@ class CartEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Image.asset("assets/images/cart.png", width: 200, height: 200),
+    return Image.asset(
+      "assets/images/cart.png",
+      key: Key("imageCart"),
+      width: 200,
+      height: 200,
     );
   }
 }

@@ -13,10 +13,11 @@ class CartPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          "Carrinho de compras",
-          style: TextStyle(fontWeight: FontWeight.w500),
+        leading: BackButton(
+          key: Key("backBtn"),
+          onPressed: () => Navigator.of(context).pop(),
         ),
+        title: const Text("Carrinho de compras"),
         backgroundColor: Colors.yellow,
       ),
       body: Center(child: store.cartItems.isEmpty ? CartEmpty() : CartItems()),

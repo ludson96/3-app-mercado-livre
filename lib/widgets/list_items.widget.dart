@@ -12,7 +12,7 @@ class ListItemsWidget extends StatelessWidget {
     if (alreadItem) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          duration: const Duration(days: 365),
+          duration: const Duration(seconds: 10),
           padding: EdgeInsets.only(left: 20, bottom: 20),
           content: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -38,7 +38,7 @@ class ListItemsWidget extends StatelessWidget {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          duration: const Duration(days: 365),
+          duration: const Duration(seconds: 10),
           padding: EdgeInsets.only(left: 20, bottom: 20),
           content: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -74,6 +74,7 @@ class ListItemsWidget extends StatelessWidget {
         final Item item = store.items[index];
 
         return Card(
+          key: Key("productItem"),
           color: Colors.white,
           child: IntrinsicHeight(
             child: Row(
@@ -86,6 +87,7 @@ class ListItemsWidget extends StatelessWidget {
                   height: 170,
                   alignment: Alignment.center,
                   child: Image.asset(
+                    key: Key("productImage"),
                     "assets/images/iphone.png",
                     height: 150,
                     fit: BoxFit.contain,
@@ -149,6 +151,7 @@ class ListItemsWidget extends StatelessWidget {
                         Align(
                           alignment: Alignment.centerRight,
                           child: InkWell(
+                            key: Key("addProductToCart"),
                             onTap: () {
                               final alreadItem = store.addItemsInCart(item);
                               verifyItemsSnack(context, alreadItem);
