@@ -8,6 +8,10 @@ Projeto desenvolvido como parte de um desafio, com o objetivo de criar um clone 
 
 O objetivo deste desafio consiste na criação de um aplicativo semelhante ao Mercado Livre, onde o usuário visualiza uma lista de produtos e pode adicioná-los ao carrinho de compras. O aplicativo deve mostrar a quantidade de produtos no carrinho de forma reativa, ou seja, conforme o usuário adiciona um produto, a contagem no ícone do carrinho é atualizada instantaneamente. Essa reatividade é implementada utilizando MobX.
 
+## 🖼️ Tela (Preview)
+
+<img src="assets/images/mercado-livre.gif" alt="Demonstração do App" width="300"/>
+
 ## ✨ Funcionalidades
 
 -   **Listagem de Produtos:** Uma página principal exibe uma lista de 15 produtos.
@@ -27,10 +31,6 @@ O objetivo deste desafio consiste na criação de um aplicativo semelhante ao Me
 -   **Dart**: Linguagem de programação utilizada pelo Flutter.
 -   **MobX**: Para gerenciamento de estado reativo.
 -   **GetIt**: Injetor de dependência para desacoplar as interfaces.
-
-## 🖼️ Tela (Preview)
-
-<img src="assets/images/mercado-livre.gif" alt="Demonstração do App" width="300"/>
 
 ## 🚀 Como Executar o Projeto
 
