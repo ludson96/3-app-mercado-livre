@@ -8,6 +8,10 @@ Project developed as part of a challenge, aiming to create a partial clone of th
 
 The objective of this challenge is to create an application similar to Mercado Livre, where the user can view a list of products and add them to the shopping cart. The application must show the number of products in the cart reactively, meaning that as the user adds a product, the count on the cart icon is updated instantly. This reactivity is implemented using MobX.
 
+## 🖼️ Screen (Preview)
+
+<img src="assets/images/mercado-livre.gif" alt="App Demonstration" width="300"/>
+
 ## ✨ Features
 
 -   **Product Listing:** A main page displays a list of 15 products.
@@ -27,10 +31,6 @@ The objective of this challenge is to create an application similar to Mercado L
 -   **Dart**: Programming language used by Flutter.
 -   **MobX**: For reactive state management.
 -   **GetIt**: Dependency injector to decouple interfaces.
-
-## 🖼️ Screen (Preview)
-
-<img src="assets/images/mercado-livre.gif" alt="App Demonstration" width="300"/>
 
 ## 🚀 How to Run the Project
 
