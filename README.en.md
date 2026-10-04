@@ -33,6 +33,10 @@ Users can browse a product catalog with installment plans, free shipping tags, i
   <img src="assets/images/mercado-livre.gif" alt="App Demonstration" width="300"/>
 </div>
 
+## 🖼️ Screen (Preview)
+
+<img src="assets/images/mercado-livre.gif" alt="App Demonstration" width="300"/>
+
 ## ✨ Features
 
 - **Product Catalog:** Dynamic product listing with item image, title, price, interest-free installment calculations, and free shipping highlight.
@@ -59,6 +63,7 @@ Users can browse a product catalog with installment plans, free shipping tags, i
 | **System Icons** | **Cupertino Icons 1.0.8** | Visual elements and iconography conforming to iOS / Material design |
 | **Static Analysis & Linter** | **Flutter Lints 6.0.0** | Standardized best practices and lint rules for clean Dart code |
 
+<<<<<<< HEAD
 ## 🏛️ Solution Architecture
 
 The application adopts a clean separation of concerns using the **Store / Service Locator** pattern, decoupling the presentation layer (UI) from business logic and application state:
@@ -133,6 +138,8 @@ graph TD
 - **Immediate User Feedback:** Centralized `SnackBar` handler using `hideCurrentSnackBar()` before displaying new feedback, preventing notification queues and lag.
 - **Store-Level Validation:** Duplicate item checking is handled directly inside the `addItemsInCart()` action in the store layer, ensuring business rules remain encapsulated from the UI.
 
+=======
+>>>>>>> 79394d72ede710792230e2b49d745f0074edaa75
 ## 🚀 How to Run the Project
 
 ### Prerequisites
@@ -154,6 +161,7 @@ graph TD
    flutter pub get
    ```
 
+<<<<<<< HEAD
 3. **(Optional) Generate MobX files via Build Runner:**
    ```bash
    dart run build_runner build --delete-conflicting-outputs
@@ -168,3 +176,9 @@ graph TD
   Developed by <strong>Ludson Pereira dos Santos</strong> 🚀<br />
   <a href="https://www.linkedin.com/in/ludson96/">LinkedIn</a> • <a href="https://github.com/ludson96">GitHub</a> • <a href="mailto:ludson_ps27@hotmail.com">E-mail</a>
 </div>
+=======
+3.  **Run the application**:
+    ```bash
+    flutter run
+    ```
+>>>>>>> 79394d72ede710792230e2b49d745f0074edaa75
