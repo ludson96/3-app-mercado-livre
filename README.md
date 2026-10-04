@@ -4,7 +4,6 @@
 [![Dart](https://img.shields.io/badge/Dart-3.10-0175C2.svg?style=for-the-badge&logo=dart)](https://dart.dev/)
 [![MobX](https://img.shields.io/badge/MobX-2.6.0-FF5722.svg?style=for-the-badge&logo=mobx)](https://mobx.pub/)
 [![GetIt](https://img.shields.io/badge/Get_It-9.2.0-5C2D91.svg?style=for-the-badge)](https://pub.dev/packages/get_it)
-[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
 > 🇧🇷 **Português** | 🇺🇸 [**English Version**](README.en.md)
 
@@ -28,12 +27,6 @@ O **Clone do App Mercado Livre** foi desenvolvido como parte de um desafio prát
 O usuário navega por uma listagem de produtos com opções de parcelamento, frete grátis, avaliação interativa por estrelas e adiciona itens diretamente ao carrinho de compras. O estado global do carrinho é sincronizado instantaneamente em todos os componentes da interface através do MobX.
 
 ## 🖼️ Preview
-
-<div align="center">
-  <img src="assets/images/mercado-livre.gif" alt="Demonstração do App" width="300"/>
-</div>
-
-## 🖼️ Tela (Preview)
 
 <img src="assets/images/mercado-livre.gif" alt="Demonstração do App" width="300"/>
 
@@ -63,7 +56,6 @@ O usuário navega por uma listagem de produtos com opções de parcelamento, fre
 | **Ícones do Sistema** | **Cupertino Icons 1.0.8** | Ícones e elementos visuais no estilo iOS / Material Design |
 | **Linter e Análise Estática** | **Flutter Lints 6.0.0** | Aplicação de boas práticas e padronização do código Dart |
 
-<<<<<<< HEAD
 ## 🏛️ Arquitetura da Solução
 
 O projeto adota uma separação clara de responsabilidades com o padrão **Store / Service Locator**, desacoplando a camada de visualização (UI) das regras de negócio e do estado da aplicação:
@@ -138,8 +130,6 @@ graph TD
 - **Feedback Imediato ao Usuário:** Controle centralizado de `SnackBar` com `hideCurrentSnackBar()` antes de emitir nova mensagem, evitando acúmulo de notificações em fila.
 - **Validação no Store:** A verificação de produto duplicado reside na ação `addItemsInCart()` dentro do store, assegurando que as regras de negócio fiquem isoladas dos componentes visuais.
 
-=======
->>>>>>> 79394d72ede710792230e2b49d745f0074edaa75
 ## 🚀 Como Executar o Projeto
 
 ### Pré-requisitos
@@ -161,7 +151,6 @@ graph TD
    flutter pub get
    ```
 
-<<<<<<< HEAD
 3. **(Opcional) Gerar arquivos MobX via Build Runner:**
    ```bash
    dart run build_runner build --delete-conflicting-outputs
@@ -176,9 +165,3 @@ graph TD
   Desenvolvido por <strong>Ludson Pereira dos Santos</strong> 🚀<br />
   <a href="https://www.linkedin.com/in/ludson96/">LinkedIn</a> • <a href="https://github.com/ludson96">GitHub</a> • <a href="mailto:ludson_ps27@hotmail.com">E-mail</a>
 </div>
-=======
-3.  **Execute o aplicativo**:
-    ```bash
-    flutter run
-    ```
->>>>>>> 79394d72ede710792230e2b49d745f0074edaa75
